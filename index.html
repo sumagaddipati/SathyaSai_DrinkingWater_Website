@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SATHYASAI Pure Drinking Water</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--deep-blue:#0A3D62;
+--mid-blue:#1565C0;
+--aqua:#3EC1D3;
+--aqua-light:#7FD8E6;
+--white:#fff;
+--off-white:#F0F8FF;
+--text-dark:#0D1B2A;
+--text-muted:#4A6A82;
+--glass:rgba(255,255,255,0.12);
+--glass-border:rgba(255,255,255,0.25);
+--card-bg:rgba(255,255,255,0.95);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#fff;color:var(--text-dark);overflow-x:hidden}
+.tel{font-family:'Noto Sans Telugu',sans-serif}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#e8f4f8}
+::-webkit-scrollbar-thumb{background:var(--aqua);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;transition:all .4s}
+nav.scrolled{background:rgba(10,61,98,0.97);backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(0,0,0,0.2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo-nav{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-drop{width:42px;height:42px}
+.logo-text-nav{display:flex;flex-direction:column}
+.logo-brand{font-size:16px;font-weight:700;color:#fff;letter-spacing:1.5px;line-height:1}
+.logo-sub{font-size:9px;color:var(--aqua-light);letter-spacing:2px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.5px;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--aqua);transition:width .3s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--aqua),#1A8FA0);color:#fff!important;padding:9px 20px;border-radius:25px;font-weight:600!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(10,61,98,0.98);backdrop-filter:blur(20px);padding:20px 5%;z-index:999}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:15px;font-weight:500}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(160deg,#031B2E 0%,#0A3D62 40%,#0D5C8F 70%,#1A7FA0 100%);position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.bubble{position:absolute;border-radius:50%;background:rgba(62,193,211,0.08);animation:float linear infinite}
+.bubble:nth-child(1){width:400px;height:400px;top:-100px;right:-100px;animation-duration:20s}
+.bubble:nth-child(2){width:300px;height:300px;bottom:-50px;left:-80px;animation-duration:15s;animation-delay:-5s}
+.bubble:nth-child(3){width:200px;height:200px;top:40%;right:10%;animation-duration:12s;animation-delay:-8s}
+.bubble:nth-child(4){width:150px;height:150px;top:20%;left:15%;animation-duration:18s;animation-delay:-3s}
+.bubble:nth-child(5){width:80px;height:80px;bottom:20%;right:25%;animation-duration:10s;animation-delay:-6s}
+.wave-bottom{position:absolute;bottom:0;left:0;right:0}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.hero-content{position:relative;z-index:2;width:100%;padding:120px 5% 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto}
+.hero-text{animation:fadeInLeft .9s ease forwards}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(62,193,211,0.15);border:1px solid rgba(62,193,211,0.35);color:var(--aqua-light);padding:8px 18px;border-radius:30px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+.hero-badge-dot{width:8px;height:8px;background:var(--aqua);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.hero-title{font-size:clamp(42px,7vw,80px);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1;margin-bottom:8px}
+.hero-title span{color:var(--aqua)}
+.hero-subtitle{font-size:clamp(18px,3vw,26px);font-weight:300;color:rgba(255,255,255,0.75);letter-spacing:3px;margin-bottom:20px;text-transform:uppercase}
+.hero-tel{font-size:clamp(13px,2vw,16px);color:var(--aqua-light);margin-bottom:8px;opacity:.9}
+.hero-eng{font-size:clamp(12px,1.8vw,15px);color:rgba(255,255,255,0.55);letter-spacing:3px;margin-bottom:40px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--aqua) 0%,#1A8FA0 100%);color:#fff;padding:16px 34px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;transition:all .3s;box-shadow:0 8px 30px rgba(62,193,211,0.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(62,193,211,0.5)}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:15px 34px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;transition:all .3s;backdrop-filter:blur(10px)}
+.btn-wa:hover{background:rgba(255,255,255,0.2);transform:translateY(-3px)}
+.hero-visual{display:flex;justify-content:center;align-items:center;animation:fadeInRight .9s ease forwards}
+.water-can-wrap{position:relative;width:280px;height:380px}
+.water-can-svg{filter:drop-shadow(0 20px 60px rgba(62,193,211,0.4));animation:bobble 4s ease-in-out infinite}
+@keyframes bobble{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.hero-stats{display:flex;gap:30px;margin-top:40px}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:28px;font-weight:800;color:#fff}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:1px;text-transform:uppercase}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* SECTIONS */
+section{padding:90px 5%}
+.container{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;background:rgba(62,193,211,0.1);color:var(--aqua);border:1px solid rgba(62,193,211,0.3);padding:6px 16px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.section-title{font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--deep-blue);line-height:1.2;margin-bottom:12px}
+.section-title span{color:var(--aqua)}
+.section-desc{font-size:15px;color:var(--text-muted);line-height:1.8;max-width:560px}
+
+/* ABOUT */
+.about{background:var(--off-white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-image-wrap{position:relative}
+.about-img-main{width:100%;border-radius:24px;overflow:hidden;position:relative}
+.about-img-inner{background:linear-gradient(135deg,var(--deep-blue),#1A8FA0);border-radius:24px;height:400px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-img-inner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='200' cy='200' r='180' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='40'/%3E%3Ccircle cx='200' cy='200' r='130' fill='none' stroke='rgba(255,255,255,0.07)' stroke-width='30'/%3E%3Ccircle cx='200' cy='200' r='80' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='20'/%3E%3C/svg%3E") center/cover}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:linear-gradient(135deg,var(--aqua),#1A8FA0);color:#fff;padding:20px 24px;border-radius:18px;text-align:center;box-shadow:0 10px 40px rgba(62,193,211,0.4)}
+.about-badge-num{font-size:32px;font-weight:800;line-height:1}
+.about-badge-text{font-size:11px;font-weight:500;opacity:.85;letter-spacing:.5px}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.about-feat{display:flex;align-items:flex-start;gap:14px;padding:16px;background:#fff;border-radius:14px;box-shadow:0 2px 20px rgba(10,61,98,0.06);transition:transform .3s,box-shadow .3s}
+.about-feat:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(10,61,98,0.12)}
+.feat-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.feat-icon.blue{background:rgba(10,61,98,0.08)}
+.feat-icon.aqua{background:rgba(62,193,211,0.1)}
+.feat-title{font-size:13px;font-weight:600;color:var(--deep-blue);margin-bottom:4px}
+.feat-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+.tel-quote{background:linear-gradient(135deg,rgba(10,61,98,0.05),rgba(62,193,211,0.08));border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 14px 14px 0;margin-top:20px}
+.tel-quote p{font-size:14px;color:var(--deep-blue);line-height:1.7}
+
+/* PRODUCTS */
+.products{background:#fff}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+.product-card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 30px rgba(10,61,98,0.08);transition:all .4s;position:relative;border:1px solid rgba(10,61,98,0.06)}
+.product-card:hover{transform:translateY(-10px);box-shadow:0 20px 60px rgba(10,61,98,0.15)}
+.product-card-top{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-card-top.blue-grad{background:linear-gradient(135deg,#031B2E,#0A3D62)}
+.product-card-top.aqua-grad{background:linear-gradient(135deg,#0D5C8F,#3EC1D3)}
+.product-card-top.dark-grad{background:linear-gradient(135deg,#1A3C52,#2980B9)}
+.product-card-body{padding:24px}
+.product-name{font-size:18px;font-weight:700;color:var(--deep-blue);margin-bottom:6px}
+.product-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px}
+.product-tel{font-size:12px;color:var(--aqua);display:block;margin-bottom:16px}
+.product-price{font-size:22px;font-weight:800;color:var(--deep-blue)}
+.product-price span{font-size:13px;font-weight:400;color:var(--text-muted)}
+.product-order{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--aqua),#1A8FA0);color:#fff;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:600;text-decoration:none;transition:all .3s;margin-top:16px}
+.product-order:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(62,193,211,0.4)}
+.product-badge{position:absolute;top:16px;left:16px;background:var(--aqua);color:#fff;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+
+/* RATINGS */
+.ratings{background:linear-gradient(160deg,#031B2E 0%,#0A3D62 60%,#0D5C8F 100%);position:relative;overflow:hidden}
+.ratings::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:rgba(62,193,211,0.04);border-radius:50%}
+.ratings .section-title{color:#fff}
+.ratings .section-desc{color:rgba(255,255,255,0.6)}
+.ratings .section-tag{background:rgba(62,193,211,0.15);color:var(--aqua-light);border-color:rgba(62,193,211,0.25)}
+.rating-hero{display:flex;align-items:center;gap:40px;margin:40px 0;flex-wrap:wrap}
+.rating-score{text-align:center}
+.rating-big{font-size:72px;font-weight:800;color:#fff;line-height:1}
+.rating-stars{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.star{font-size:24px;color:#FFD700}
+.rating-count{font-size:13px;color:rgba(255,255,255,0.55);letter-spacing:.5px}
+.rating-divider{width:1px;height:80px;background:rgba(255,255,255,0.15)}
+.rating-info p{font-size:15px;color:rgba(255,255,255,0.7);margin-bottom:8px}
+.rating-info strong{color:#fff;font-size:18px}
+
+/* TESTIMONIALS SLIDER */
+.testimonials-track-wrap{overflow:hidden;margin-top:40px;position:relative}
+.testimonials-track{display:flex;gap:24px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.testimonial-card{min-width:340px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(20px);border-radius:22px;padding:28px;flex-shrink:0;transition:all .3s}
+.testimonial-card:hover{background:rgba(255,255,255,0.11);transform:translateY(-4px)}
+.test-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.test-avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.test-name{font-size:15px;font-weight:600;color:#fff}
+.test-loc{font-size:12px;color:rgba(255,255,255,0.5)}
+.test-stars{display:flex;gap:3px;margin-bottom:12px}
+.test-star{font-size:14px;color:#FFD700}
+.test-quote{font-size:13.5px;color:rgba(255,255,255,0.75);line-height:1.7}
+.test-tel{font-size:12px;color:var(--aqua-light);margin-top:10px;display:block}
+.slider-controls{display:flex;align-items:center;gap:16px;margin-top:30px;justify-content:center}
+.slider-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.08);color:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.slider-btn:hover{background:rgba(62,193,211,0.25);border-color:var(--aqua)}
+.slider-dots{display:flex;gap:8px}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer;transition:all .3s}
+.slider-dot.active{background:var(--aqua);width:22px;border-radius:4px}
+
+/* BOOKING FORM */
+.booking{background:var(--off-white)}
+.booking-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.booking-info-card{background:linear-gradient(160deg,var(--deep-blue),#1A8FA0);border-radius:28px;padding:40px;color:#fff;position:sticky;top:90px}
+.booking-info-card h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.booking-info-card p{font-size:13.5px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:28px}
+.info-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.info-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.info-icon{width:42px;height:42px;background:rgba(255,255,255,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.info-text strong{display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
+.info-text span{font-size:12px;color:rgba(255,255,255,0.6)}
+.form-card{background:#fff;border-radius:28px;padding:40px;box-shadow:0 8px 50px rgba(10,61,98,0.1)}
+.form-title{font-size:24px;font-weight:700;color:var(--deep-blue);margin-bottom:6px}
+.form-subtitle{font-size:13px;color:var(--text-muted);margin-bottom:30px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:12.5px;font-weight:600;color:var(--deep-blue);margin-bottom:8px;letter-spacing:.3px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;border:1.5px solid rgba(10,61,98,0.12);border-radius:14px;font-family:'Poppins',sans-serif;font-size:14px;color:var(--text-dark);background:#FAFCFF;transition:all .3s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--aqua);background:#fff;box-shadow:0 0 0 4px rgba(62,193,211,0.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-submit{width:100%;padding:17px;background:linear-gradient(135deg,var(--aqua) 0%,#0A3D62 100%);color:#fff;border:none;border-radius:14px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;letter-spacing:.5px;margin-top:8px}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(62,193,211,0.4)}
+.success-msg{display:none;background:linear-gradient(135deg,#d4f8e8,#b2f0d5);border:1px solid #5ac88a;border-radius:14px;padding:20px;text-align:center;margin-top:16px}
+.success-msg h4{color:#1a7a4a;font-size:16px;font-weight:700;margin-bottom:6px}
+.success-msg p{color:#2d9e65;font-size:13px}
+
+/* CONTACT */
+.contact{background:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:start;margin-top:50px}
+.contact-cards{display:flex;flex-direction:column;gap:20px}
+.contact-card{background:var(--off-white);border-radius:20px;padding:24px;display:flex;align-items:flex-start;gap:16px;border:1px solid rgba(10,61,98,0.08);transition:all .3s}
+.contact-card:hover{transform:translateX(6px);border-color:var(--aqua);box-shadow:0 6px 25px rgba(62,193,211,0.15)}
+.cc-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--deep-blue),#1A8FA0);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cc-title{font-size:11px;font-weight:700;color:var(--aqua);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.cc-text{font-size:14px;font-weight:600;color:var(--deep-blue);line-height:1.5}
+.cc-sub{font-size:12px;color:var(--text-muted);margin-top:4px}
+.map-wrap{border-radius:24px;overflow:hidden;box-shadow:0 8px 40px rgba(10,61,98,0.12);height:100%;min-height:400px}
+.map-wrap iframe{width:100%;height:100%;min-height:400px;border:none;display:block}
+
+/* FOOTER */
+footer{background:linear-gradient(160deg,#020E1A 0%,#031B2E 100%);padding:60px 5% 30px;color:rgba(255,255,255,0.7)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:50px}
+.footer-brand p{font-size:13px;line-height:1.8;margin-top:16px;max-width:300px;color:rgba(255,255,255,0.55)}
+.footer-social{display:flex;gap:12px;margin-top:20px}
+.soc-btn{width:40px;height:40px;background:rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);text-decoration:none;font-size:16px;transition:all .3s}
+.soc-btn:hover{background:rgba(62,193,211,0.2);color:var(--aqua)}
+.footer-col h4{font-size:13px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.footer-col a{display:block;color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;margin-bottom:10px;transition:color .3s}
+.footer-col a:hover{color:var(--aqua)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.3)}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:999;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 25px rgba(37,211,102,0.5);animation:waPulse 3s ease-in-out infinite;text-decoration:none;transition:transform .3s}
+.wa-float:hover{transform:scale(1.12)}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 25px rgba(37,211,102,0.5)}50%{box-shadow:0 6px 40px rgba(37,211,102,0.8),0 0 0 12px rgba(37,211,102,0.1)}}
+
+/* SCROLL ANIMATE */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+.hero-content{grid-template-columns:1fr;gap:40px;text-align:center}
+.hero-visual{display:none}
+.hero-stats{justify-content:center}
+.about-grid{grid-template-columns:1fr}
+.products-grid{grid-template-columns:1fr 1fr}
+.booking-grid{grid-template-columns:1fr}
+.booking-info-card{position:static}
+.contact-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+.nav-links{display:none}
+.hamburger{display:flex}
+.hero-btns{justify-content:center}
+.products-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.about-features{grid-template-columns:1fr}
+.rating-hero{flex-direction:column;align-items:flex-start;gap:20px}
+.rating-divider{display:none}
+.testimonial-card{min-width:280px}
+section{padding:70px 5%}
+.wa-float{bottom:20px;right:20px;width:52px;height:52px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo-nav">
+      <svg class="logo-drop" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3EC1D3"/><stop offset="100%" stop-color="#0A3D62"/></linearGradient></defs>
+        <path d="M21 4C21 4 8 17 8 25.5C8 32.4 13.9 38 21 38C28.1 38 34 32.4 34 25.5C34 17 21 4 21 4Z" fill="url(#dg)"/>
+        <path d="M15 27C15.5 23 18 20 21 19" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-text-nav">
+        <span class="logo-brand">SATHYASAI</span>
+        <span class="logo-sub">Pure Drinking Water</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#ratings">Reviews</a>
+      <a href="#booking">Order</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/919949034813" class="nav-cta" target="_blank">📱 WhatsApp</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#products" onclick="toggleMenu()">Products</a>
+  <a href="#ratings" onclick="toggleMenu()">Reviews</a>
+  <a href="#booking" onclick="toggleMenu()">Order Now</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="https://wa.me/919949034813" target="_blank">📱 WhatsApp Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div>
+  </div>
+  <div class="hero-content container">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Nandipet's Trusted Water Brand
+      </div>
+      <div class="hero-title">SATHYA<span>SAI</span></div>
+      <div class="hero-subtitle">Pure Drinking Water</div>
+      <p class="hero-tel tel">శుభ్రమైన &bull; సురక్షితమైన &bull; ఆరోగ్యకరమైన నీరు</p>
+      <p class="hero-eng">Clean &bull; Safe &bull; Healthy</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Order Now
+        </a>
+        <a href="https://wa.me/919949034813" class="btn-wa" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Families</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">4.8★</div><div class="hero-stat-label">Rating</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">5+</div><div class="hero-stat-label">Years</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="water-can-wrap">
+        <svg class="water-can-svg" viewBox="0 0 280 380" fill="none" xmlns="http://www.w3.org/2000/svg" width="280" height="380">
+          <defs>
+            <linearGradient id="canGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0A2540"/><stop offset="40%" stop-color="#1565C0"/><stop offset="70%" stop-color="#3EC1D3"/><stop offset="100%" stop-color="#0D5C8F"/></linearGradient>
+            <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1A3C52"/><stop offset="100%" stop-color="#2980B9"/></linearGradient>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(62,193,211,0.3)"/><stop offset="100%" stop-color="rgba(62,193,211,0.05)"/></linearGradient>
+            <linearGradient id="shineGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.3)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- Can body -->
+          <rect x="45" y="80" width="190" height="270" rx="22" fill="url(#canGrad)"/>
+          <!-- Water level -->
+          <rect x="45" y="200" width="190" height="150" rx="0" fill="url(#waterGrad)"/>
+          <ellipse cx="140" cy="200" rx="95" ry="10" fill="rgba(62,193,211,0.3)"/>
+          <!-- Shine -->
+          <rect x="68" y="90" width="28" height="200" rx="14" fill="url(#shineGrad)" opacity="0.6"/>
+          <!-- Lid top -->
+          <rect x="65" y="55" width="150" height="32" rx="14" fill="url(#lidGrad)"/>
+          <!-- Cap -->
+          <rect x="105" y="28" width="70" height="32" rx="10" fill="#1A3C52"/>
+          <rect x="115" y="30" width="50" height="14" rx="7" fill="#2980B9"/>
+          <!-- Handle left -->
+          <path d="M45 130 Q20 130 20 160 Q20 190 45 190" stroke="#1565C0" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- Handle right -->
+          <path d="M235 130 Q260 130 260 160 Q260 190 235 190" stroke="#1565C0" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- Label -->
+          <rect x="70" y="108" width="140" height="120" rx="12" fill="rgba(255,255,255,0.95)"/>
+          <!-- Label content -->
+          <text x="140" y="132" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="700" fill="#0A3D62" letter-spacing="1">SATHYASAI</text>
+          <line x1="80" y1="138" x2="200" y2="138" stroke="#3EC1D3" stroke-width="1.5"/>
+          <text x="140" y="154" text-anchor="middle" font-family="Poppins,sans-serif" font-size="8" fill="#4A6A82" letter-spacing=".5">PURE DRINKING WATER</text>
+          <!-- Water drop icon in label -->
+          <path d="M140 162 C140 162 130 173 130 178.5 C130 183.4 134.5 187 140 187 C145.5 187 150 183.4 150 178.5 C150 173 140 162 140 162Z" fill="#3EC1D3" opacity="0.8"/>
+          <text x="140" y="208" text-anchor="middle" font-family="Poppins,sans-serif" font-size="8" fill="#0A3D62" font-weight="600">20 LITRE</text>
+          <!-- Bubbles in can -->
+          <circle cx="90" cy="230" r="5" fill="rgba(255,255,255,0.15)"/>
+          <circle cx="170" cy="260" r="8" fill="rgba(255,255,255,0.1)"/>
+          <circle cx="120" cy="290" r="4" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="195" cy="240" r="6" fill="rgba(255,255,255,0.08)"/>
+          <!-- Glow effect -->
+          <ellipse cx="140" cy="350" rx="80" ry="15" fill="rgba(62,193,211,0.2)" filter="url(#glow)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="wave-bottom">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F0F8FF"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <div class="about-img-main">
+          <div class="about-img-inner">
+            <svg viewBox="0 0 300 300" width="220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="150" r="120" fill="rgba(255,255,255,0.04)"/>
+              <path d="M150 40C150 40 80 110 80 160C80 197 111 220 150 220C189 220 220 197 220 160C220 110 150 40 150 40Z" fill="rgba(62,193,211,0.6)"/>
+              <path d="M150 80C150 80 105 135 105 162C105 184 125 200 150 200C175 200 195 184 195 162C195 135 150 80 150 80Z" fill="rgba(255,255,255,0.3)"/>
+              <path d="M120 170 C122 155 132 145 145 142" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="150" cy="60" r="6" fill="rgba(62,193,211,0.8)"/>
+              <circle cx="85" cy="120" r="5" fill="rgba(255,255,255,0.3)"/>
+              <circle cx="215" cy="130" r="4" fill="rgba(255,255,255,0.25)"/>
+              <circle cx="95" cy="200" r="7" fill="rgba(62,193,211,0.4)"/>
+              <circle cx="210" cy="195" r="5" fill="rgba(255,255,255,0.2)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">500+</div>
+          <div class="about-badge-text">Happy Families</div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="section-tag">About Us</div>
+        <h2 class="section-title">Nandipet's Premier <span>Water Brand</span></h2>
+        <p class="section-desc">Serving the Nandipet community with the purest, safest drinking water. Sourced responsibly and purified with multi-stage RO technology, every can we deliver guarantees freshness and health.</p>
+        <div class="tel-quote">
+          <p class="tel">మా లక్ష్యం మీకు శుభ్రమైన మరియు ఆరోగ్యకరమైన నీటిని అందించడం.</p>
+        </div>
+        <div class="about-features">
+          <div class="about-feat reveal reveal-delay-1">
+            <div class="feat-icon blue">💧</div>
+            <div><div class="feat-title">RO Purified</div><div class="feat-desc">Multi-stage reverse osmosis filtration</div></div>
+          </div>
+          <div class="about-feat reveal reveal-delay-2">
+            <div class="feat-icon aqua">🧪</div>
+            <div><div class="feat-title">Lab Tested</div><div class="feat-desc">Quality checked every batch</div></div>
+          </div>
+          <div class="about-feat reveal reveal-delay-3">
+            <div class="feat-icon blue">🚚</div>
+            <div><div class="feat-title">Home Delivery</div><div class="feat-desc">Fast doorstep delivery daily</div></div>
+          </div>
+          <div class="about-feat reveal reveal-delay-4">
+            <div class="feat-icon aqua">✅</div>
+            <div><div class="feat-title">BIS Certified</div><div class="feat-desc">Standards compliant water</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="section-tag">Our Products</div>
+      <h2 class="section-title" style="text-align:center">What We <span>Offer</span></h2>
+      <p class="section-desc" style="margin:0 auto;text-align:center">From everyday hydration to large event orders, we've got you covered.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-card-top blue-grad">
+          <div class="product-badge">BESTSELLER</div>
+          <svg viewBox="0 0 120 160" width="100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="35" width="90" height="115" rx="12" fill="rgba(255,255,255,0.15)"/>
+            <rect x="25" y="15" width="70" height="25" rx="10" fill="rgba(255,255,255,0.2)"/>
+            <rect x="38" y="5" width="44" height="16" rx="7" fill="rgba(255,255,255,0.25)"/>
+            <rect x="28" y="50" width="64" height="60" rx="6" fill="rgba(255,255,255,0.9)"/>
+            <text x="60" y="78" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="700" fill="#0A3D62">SATHYASAI</text>
+            <text x="60" y="88" text-anchor="middle" font-family="sans-serif" font-size="5" fill="#4A6A82">PURE WATER</text>
+            <path d="M60 95 C60 95 53 105 53 109 C53 113 56 116 60 116 C64 116 67 113 67 109 C67 105 60 95 60 95Z" fill="#3EC1D3"/>
+            <text x="60" y="130" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.8)" font-weight="600">20L</text>
+          </svg>
+        </div>
+        <div class="product-card-body">
+          <div class="product-name">20L Water Can</div>
+          <div class="product-desc">Our signature 20-litre RO purified water can — fresh, clean, and perfect for your family's daily needs.</div>
+          <span class="product-tel tel">రోజువారీ ఆరోగ్యకరమైన నీరు</span>
+          <div class="product-price">₹40 <span>/ can</span></div>
+          <a href="#booking" class="product-order">Order Now →</a>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-card-top aqua-grad">
+          <svg viewBox="0 0 140 140" width="110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="60" width="120" height="75" rx="10" fill="rgba(255,255,255,0.1)"/>
+            <path d="M20 60 C20 30 120 30 120 60" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/>
+            <circle cx="70" cy="55" r="20" fill="rgba(255,255,255,0.15)"/>
+            <path d="M60 50 L70 60 L85 45" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="70" y="105" text-anchor="middle" font-family="sans-serif" font-size="11" fill="rgba(255,255,255,0.9)" font-weight="700">HOME</text>
+            <text x="70" y="118" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.6)">DELIVERY</text>
+          </svg>
+        </div>
+        <div class="product-card-body">
+          <div class="product-name">Home Delivery</div>
+          <div class="product-desc">Scheduled doorstep delivery every day. Subscribe and never worry about water again.</div>
+          <span class="product-tel tel">మీ ఇంటికే నీరు తీసుకువస్తాం</span>
+          <div class="product-price">Daily <span>/ subscription</span></div>
+          <a href="https://wa.me/919949034813" class="product-order" target="_blank">WhatsApp →</a>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-card-top dark-grad">
+          <svg viewBox="0 0 140 140" width="110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="55" width="36" height="75" rx="8" fill="rgba(255,255,255,0.15)"/>
+            <rect x="52" y="45" width="36" height="85" rx="8" fill="rgba(255,255,255,0.2)"/>
+            <rect x="96" y="55" width="36" height="75" rx="8" fill="rgba(255,255,255,0.15)"/>
+            <path d="M20 70 L20 110" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <path d="M70 65 L70 110" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <path d="M114 70 L114 110" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <text x="70" y="148" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" font-weight="600">BULK ORDER</text>
+          </svg>
+        </div>
+        <div class="product-card-body">
+          <div class="product-name">Bulk / Events</div>
+          <div class="product-desc">Planning a wedding or function? We supply bulk water orders for all events with reliable same-day delivery.</div>
+          <span class="product-tel tel">పెళ్లిళ్లు మరియు కార్యక్రమాలకు ఆర్డర్లు తీసుకుంటాము</span>
+          <div class="product-price">Custom <span>/ quote</span></div>
+          <a href="https://wa.me/919949034813" class="product-order" target="_blank">Get Quote →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATINGS -->
+<section class="ratings" id="ratings">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Reviews</div>
+      <h2 class="section-title">What Our <span>Customers Say</span></h2>
+    </div>
+    <div class="rating-hero reveal reveal-delay-1">
+      <div class="rating-score">
+        <div class="rating-big">4.8</div>
+        <div class="rating-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="opacity:.5">★</span>
+        </div>
+        <div class="rating-count">Based on 200+ reviews</div>
+      </div>
+      <div class="rating-divider"></div>
+      <div class="rating-info">
+        <p>Trusted by over</p>
+        <strong>500+ Families in Nandipet</strong>
+        <p style="margin-top:12px">Delivering pure water since 2019</p>
+        <p class="tel" style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:6px">విశ్వసించబడిన నీటి బ్రాండ్</p>
+      </div>
+    </div>
+
+    <div class="testimonials-track-wrap reveal reveal-delay-2">
+      <div class="testimonials-track" id="testimonialsTrack">
+
+        <div class="testimonial-card">
+          <div class="test-header">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">RK</div>
+            <div><div class="test-name">Ravi Kumar</div><div class="test-loc">Nandipet Main Road</div></div>
+          </div>
+          <div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span></div>
+          <p class="test-quote">"Excellent water quality! We've been using Sathyasai water for 2 years and our family loves it. Delivery is always on time."</p>
+          <span class="test-tel tel">"చాలా మంచి నీటి నాణ్యత. రెండేళ్ళుగా వాడుతున్నాం!"</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="test-header">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#16a085,#1abc9c)">PD</div>
+            <div><div class="test-name">Padmavathi Devi</div><div class="test-loc">Vivekananda Chowrasta</div></div>
+          </div>
+          <div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span></div>
+          <p class="test-quote">"Ordered 50 cans for my daughter's wedding. They delivered everything on time and the water was extremely clean. Highly recommend!"</p>
+          <span class="test-tel tel">"పెళ్లికి 50 కేన్లు అడిగాం, సమయానికి వచ్చాయి. చాలా సంతోషంగా ఉన్నాం!"</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="test-header">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#8e44ad,#9b59b6)">SR</div>
+            <div><div class="test-name">Suresh Reddy</div><div class="test-loc">Near Bus Stand</div></div>
+          </div>
+          <div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star" style="opacity:.5">★</span></div>
+          <p class="test-quote">"Very affordable price and pure water. The taste is clean, no smell. Customer service responds quickly on WhatsApp. 4 stars!"</p>
+          <span class="test-tel tel">"ధర సరసంగా ఉంది, నీరు చాలా శుభ్రంగా ఉంది."</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="test-header">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#d35400,#e67e22)">ML</div>
+            <div><div class="test-name">Mamatha Laxmi</div><div class="test-loc">Gandhi Nagar, Nandipet</div></div>
+          </div>
+          <div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span></div>
+          <p class="test-quote">"Best water in Nandipet! I tried other brands but came back to Sathyasai. Fresh water every time, great packaging, fast delivery."</p>
+          <span class="test-tel tel">"నందిపేటలో అత్యుత్తమ నీరు! చాలా తాజాగా ఉంటుంది."</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="test-header">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#1565C0,#3EC1D3)">VN</div>
+            <div><div class="test-name">Venkat Narayana</div><div class="test-loc">Teachers Colony</div></div>
+          </div>
+          <div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span></div>
+          <p class="test-quote">"Using this water for our school. Kids love it, teachers love it. The quality is consistent and delivery is reliable. Five stars!"</p>
+          <span class="test-tel tel">"పాఠశాలకు వారానికి 20 కేన్లు తీసుకుంటాం. నాణ్యత అద్భుతం!"</span>
+        </div>
+
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideTestimonials(-1)">&#8592;</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="slideTestimonials(1)">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:50px" class="reveal">
+      <div class="section-tag">Order Now</div>
+      <h2 class="section-title" style="text-align:center">Book Your <span>Water Delivery</span></h2>
+      <p class="section-desc" style="margin:0 auto;text-align:center">Fill in your details and we'll confirm your order promptly.</p>
+    </div>
+    <div class="booking-grid">
+      <div class="booking-info-card reveal">
+        <h3>Why Order With Us?</h3>
+        <p class="tel" style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:28px">మేము అత్యుత్తమ సేవలు అందిస్తాం</p>
+        <div class="info-item">
+          <div class="info-icon">⚡</div>
+          <div class="info-text"><strong>Same-Day Delivery</strong><span>Order before 12 PM for same-day delivery</span></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">💧</div>
+          <div class="info-text"><strong>RO Purified Water</strong><span>Multi-stage purification process</span></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🎁</div>
+          <div class="info-text"><strong>Bulk Discounts</strong><span>Save more on orders of 10+ cans</span></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div class="info-text"><strong>WhatsApp Updates</strong><span class="tel">మీ ఆర్డర్ స్థితి WhatsApp లో తెలుస్తుంది</span></div>
+        </div>
+      </div>
+      <div class="form-card reveal reveal-delay-1">
+        <div class="form-title">Place Your Order</div>
+        <div class="form-subtitle tel">మీ వివరాలు నమోదు చేయండి</div>
+        <form id="orderForm" onsubmit="submitOrder(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="fname" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="fphone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Delivery Address</label>
+            <input type="text" id="faddress" placeholder="House no., Street, Area — Nandipet" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product</label>
+              <select id="fproduct">
+                <option value="20L Can">20L Water Can (₹40)</option>
+                <option value="Bulk - Function">Bulk Order — Function / Wedding</option>
+                <option value="Monthly Subscription">Monthly Subscription</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Quantity</label>
+              <input type="number" id="fquantity" placeholder="No. of cans" min="1" max="500" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Preferred Delivery Time</label>
+            <select id="ftime">
+              <option value="Morning (7–11 AM)">Morning (7–11 AM)</option>
+              <option value="Afternoon (11 AM–3 PM)">Afternoon (11 AM–3 PM)</option>
+              <option value="Evening (3–7 PM)">Evening (3–7 PM)</option>
+            </select>
+          </div>
+          <button type="submit" class="form-submit">✅ Confirm Order</button>
+        </form>
+        <div class="success-msg" id="successMsg">
+          <h4>🎉 Order Placed Successfully!</h4>
+          <p id="successText">Thank you! We'll call you shortly to confirm your delivery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Contact Us</div>
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <p class="section-desc">We're always ready to help. Reach us on phone, WhatsApp, or visit us directly.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards reveal reveal-delay-1">
+        <div class="contact-card">
+          <div class="cc-icon">📞</div>
+          <div><div class="cc-title">Phone</div><div class="cc-text">9949034813</div><div class="cc-text">9908434526</div><div class="cc-sub tel">కాల్ చేయండి లేదా WhatsApp పంపండి</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon">📍</div>
+          <div><div class="cc-title">Address</div><div class="cc-text">Vivekananda Chowrasta</div><div class="cc-text">Nandipet, Telangana</div><div class="cc-sub tel">నందిపేట, తెలంగాణ</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon">⏰</div>
+          <div><div class="cc-title">Working Hours</div><div class="cc-text">Mon – Sat: 6 AM – 8 PM</div><div class="cc-text">Sun: 7 AM – 1 PM</div><div class="cc-sub tel">పండుగలలో కూడా సేవలు అందిస్తాం</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon">💬</div>
+          <div><div class="cc-title">WhatsApp</div><div class="cc-text"><a href="https://wa.me/919949034813" target="_blank" style="color:var(--deep-blue);text-decoration:none">+91 9949034813</a></div><div class="cc-sub">Quick replies on WhatsApp</div></div>
+        </div>
+      </div>
+      <div class="map-wrap reveal reveal-delay-2">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3793.5!2d77.8944!3d18.5285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcce5c37baaaaab%3A0xde02f7babb7ee6e4!2sNandipet%2C%20Telangana!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo-nav" style="display:inline-flex">
+          <svg width="38" height="38" viewBox="0 0 42 42" fill="none"><defs><linearGradient id="fdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3EC1D3"/><stop offset="100%" stop-color="#0A3D62"/></linearGradient></defs><path d="M21 4C21 4 8 17 8 25.5C8 32.4 13.9 38 21 38C28.1 38 34 32.4 34 25.5C34 17 21 4 21 4Z" fill="url(#fdg)"/><path d="M15 27C15.5 23 18 20 21 19" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div style="margin-left:10px"><div style="font-size:15px;font-weight:700;color:#fff;letter-spacing:1.5px">SATHYASAI</div><div style="font-size:9px;color:#7FD8E6;letter-spacing:2px;text-transform:uppercase">Pure Drinking Water</div></div>
+        </a>
+        <p>Nandipet's trusted source of pure, clean, and healthy drinking water. Delivering health to every home since 2019.</p>
+        <p class="tel" style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:8px">నందిపేటలో అందరూ నమ్మే నీటి బ్రాండ్</p>
+        <div class="footer-social">
+          <a href="https://wa.me/919949034813" class="soc-btn" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="tel:9949034813" class="soc-btn">📞</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#products">Products</a>
+        <a href="#ratings">Reviews</a>
+        <a href="#booking">Order Now</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:9949034813">📞 9949034813</a>
+        <a href="tel:9908434526">📞 9908434526</a>
+        <a href="https://wa.me/919949034813" target="_blank">💬 WhatsApp Us</a>
+        <a href="#contact">📍 Vivekananda Chowrasta, Nandipet</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SATHYASAI Pure Drinking Water. All rights reserved. | Nandipet, Telangana</p>
+      <p class="tel" style="font-size:11px;color:rgba(255,255,255,0.2)">శుభ్రమైన నీరు • ఆరోగ్యకరమైన జీవితం</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/919949034813" class="wa-float" target="_blank" title="Chat on WhatsApp" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  const nav=document.getElementById('navbar');
+  if(!nav.contains(e.target)&&!menu.contains(e.target))menu.classList.remove('open');
+});
+
+// SCROLL REVEAL
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+// TESTIMONIALS SLIDER
+let currentSlide=0;
+const track=document.getElementById('testimonialsTrack');
+const cards=track.querySelectorAll('.testimonial-card');
+const totalSlides=cards.length;
+const dotsContainer=document.getElementById('sliderDots');
+
+function getVisibleCards(){
+  return window.innerWidth<=768?1:window.innerWidth<=1024?2:3;
+}
+function getMaxSlide(){
+  return Math.max(0,totalSlides-getVisibleCards());
+}
+
+// Build dots
+function buildDots(){
+  dotsContainer.innerHTML='';
+  const max=getMaxSlide()+1;
+  for(let i=0;i<max;i++){
+    const d=document.createElement('div');
+    d.className='slider-dot'+(i===currentSlide?' active':'');
+    d.onclick=()=>goToSlide(i);
+    dotsContainer.appendChild(d);
+  }
+}
+
+function goToSlide(n){
+  const max=getMaxSlide();
+  currentSlide=Math.max(0,Math.min(n,max));
+  const cardW=cards[0].offsetWidth+24;
+  track.style.transform=`translateX(-${currentSlide*cardW}px)`;
+  document.querySelectorAll('.slider-dot').forEach((d,i)=>d.classList.toggle('active',i===currentSlide));
+}
+
+function slideTestimonials(dir){
+  goToSlide(currentSlide+dir);
+}
+
+buildDots();
+window.addEventListener('resize',()=>{buildDots();goToSlide(currentSlide);});
+
+// Auto-slide
+setInterval(()=>{
+  const next=(currentSlide+1)>getMaxSlide()?0:currentSlide+1;
+  goToSlide(next);
+},5000);
+
+// ORDER FORM
+function submitOrder(e){
+  e.preventDefault();
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const address=document.getElementById('faddress').value.trim();
+  const product=document.getElementById('fproduct').value;
+  const qty=document.getElementById('fquantity').value;
+  const time=document.getElementById('ftime').value;
+
+  const order={
+    id:'ORD'+Date.now(),
+    name,phone,address,product,qty,time,
+    timestamp:new Date().toLocaleString('en-IN')
+  };
+
+  const orders=JSON.parse(localStorage.getItem('sathyasai_orders')||'[]');
+  orders.push(order);
+  localStorage.setItem('sathyasai_orders',JSON.stringify(orders));
+
+  document.getElementById('orderForm').style.display='none';
+  const msg=document.getElementById('successMsg');
+  msg.style.display='block';
+  document.getElementById('successText').textContent=
+    `Thank you ${name}! Your order of ${qty} can(s) will be delivered ${time}. We'll call ${phone} to confirm. Order ID: ${order.id}`;
+
+  // Optional: send WhatsApp
+  const waMsg=encodeURIComponent(`*New Order from Website*\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nProduct: ${product}\nQty: ${qty} cans\nTime: ${time}\nOrder ID: ${order.id}`);
+  setTimeout(()=>{
+    if(confirm('Would you like to confirm your order via WhatsApp?')){
+      window.open(`https://wa.me/919949034813?text=${waMsg}`,'_blank');
+    }
+  },800);
+}
+
+// SMOOTH ANCHOR SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
